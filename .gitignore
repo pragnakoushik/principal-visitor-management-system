@@ -1,0 +1,18 @@
+
+# Java compiled files
+*.class
+target/
+
+# Private environment files
+.env
+.env.*
+!.env.example
+
+# IDE files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+dependency-reduced-pom.xml

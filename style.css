@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
 
 :root {
@@ -43,8 +44,9 @@ body {
 }
 
 .college-logo {
-    width: 200px;
-    height: 200px;
+    width: 300px;
+    max-width: 100%;
+    height: auto;
     object-fit: contain;
     display: block;
 }
@@ -341,6 +343,10 @@ footer span {
         padding: 28px 18px 35px;
     }
 
+    .college-logo {
+        width: 230px;
+    }
+
     .form-card {
         padding: 26px 22px;
     }
@@ -367,11 +373,9 @@ footer span {
     }
 
     .college-logo {
-        width: 100%;
+        width: min(55vw, 200px);
+        max-width: 100%;
         height: auto;
-        max-width:100%;
-        display:block;
-        margin: 0 auto;
     }
 
     .welcome {
@@ -483,6 +487,10 @@ footer span {
     .container {
         padding-left: 10px;
         padding-right: 10px;
+    }
+
+    .college-logo {
+        width: min(50vw, 170px);
     }
 
     .form-card {

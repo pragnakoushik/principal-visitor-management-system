@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -41,48 +42,94 @@
 
             <form id="visitorForm">
 
+                <!-- Date -->
                 <div class="field">
-                    <label for="visitDate">Date <span>*</span></label>
-                    <input type="text" id="visitDate" readonly>
+                    <label for="visitDate">Date</label>
+                    <input type="text"
+                        id="visitDate"
+                        name="visitDate"
+                        readonly
+                        aria-label="Visit date automatically generated">
                 </div>
 
+                <!-- Time -->
                 <div class="field">
-                    <label for="visitTime">Time <span>*</span></label>
-                    <input type="text" id="visitTime" readonly>
+                    <label for="visitTime">Time</label>
+                    <input type="text"
+                        id="visitTime"
+                        name="visitTime"
+                        readonly
+                        aria-label="Visit time automatically generated">
                 </div>
 
+                <!-- Visitor Name -->
                 <div class="field">
                     <label for="visitorName">Full Name <span>*</span></label>
-                    <input type="text" id="visitorName"
+                    <input type="text"
+                        id="visitorName"
+                        name="visitorName"
                         placeholder="Enter your full name"
-                        required maxlength="100">
+                        required
+                        minlength="2"
+                        maxlength="100"
+                        pattern="[\p{L}\p{M}][\p{L}\p{M} .'-]*"
+                        title="Enter a name using letters, spaces, dots, hyphens or apostrophes."
+                        autocomplete="name"
+                        spellcheck="false">
                 </div>
 
+                <!-- Contact Number -->
                 <div class="field">
                     <label for="contact">Contact Number <span>*</span></label>
-                    <input type="tel" id="contact"
+                    <input type="tel"
+                        id="contact"
+                        name="contact"
                         placeholder="Enter 10-digit mobile number"
+                        required
+                        minlength="10"
+                        maxlength="10"
                         pattern="[6-9][0-9]{9}"
-                        inputmode="numeric" required>
+                        inputmode="numeric"
+                        title="Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9."
+                        autocomplete="tel">
                 </div>
 
+                <!-- Designation -->
                 <div class="field">
                     <label for="designation">Designation <span>*</span></label>
-                    <input type="text" id="designation"
+                    <input type="text"
+                        id="designation"
+                        name="designation"
                         placeholder="Your designation"
-                        required maxlength="100">
+                        required
+                        minlength="2"
+                        maxlength="100"
+                        pattern="(?=.*[\p{L}])[\p{L}\p{M} .,'()&amp;/-]+"
+                        title="Enter a valid designation using letters and common punctuation."
+                        autocomplete="organization-title">
                 </div>
 
+                <!-- Organization -->
                 <div class="field">
                     <label for="organization">Organization Name <span>*</span></label>
-                    <input type="text" id="organization"
+                    <input type="text"
+                        id="organization"
+                        name="organization"
                         placeholder="Enter organization name"
-                        required maxlength="150">
+                        required
+                        minlength="2"
+                        maxlength="150"
+                        pattern="(?=.*[\p{L}\p{N}])[\p{L}\p{M}\p{N} .,'()&amp;/-]+"
+                        title="Enter a valid organization name using letters, numbers and common punctuation."
+                        autocomplete="organization">
                 </div>
 
+                <!-- Purpose -->
                 <div class="field full-width">
                     <label for="purpose">Purpose of Visit <span>*</span></label>
-                    <select id="purpose" required>
+                    <select id="purpose"
+                        name="purpose"
+                        required>
                         <option value="">Select purpose of visit</option>
                         <option value="Official Discussion">Official Discussion</option>
                         <option value="Admission Enquiry">Admission Enquiry</option>
@@ -94,39 +141,63 @@
                     </select>
                 </div>
 
+                <!-- Other Purpose -->
                 <div class="field full-width hidden" id="otherPurposeBox">
-                    <label for="otherPurpose">Please specify your purpose <span>*</span></label>
-                    <input type="text" id="otherPurpose"
+                    <label for="otherPurpose">
+                        Please specify your purpose <span>*</span>
+                    </label>
+                    <input type="text"
+                        id="otherPurpose"
+                        name="otherPurpose"
                         placeholder="Enter your purpose"
-                        maxlength="200">
+                        minlength="2"
+                        maxlength="200"
+                        pattern="(?=.*[\p{L}\p{N}])[\p{L}\p{M}\p{N} .,'()&amp;/-]+"
+                        title="Enter a meaningful purpose using letters, numbers and common punctuation.">
                 </div>
 
+                <!-- Confidential Note -->
                 <div class="confidential-note hidden" id="confidentialNote">
                     Your visit purpose will be recorded as
                     <strong>Confidential</strong>. You do not need to disclose
                     any additional details.
                 </div>
 
+                <!-- Place -->
                 <div class="field">
                     <label for="place">Place <span>*</span></label>
-                    <input type="text" id="place"
+                    <input type="text"
+                        id="place"
+                        name="place"
                         placeholder="Enter your city / place"
-                        required maxlength="100">
+                        required
+                        minlength="2"
+                        maxlength="100"
+                        pattern="(?=.*[\p{L}\p{N}])[\p{L}\p{M}\p{N} .,'()&amp;/-]+"
+                        title="Enter a valid city, locality or place using letters, numbers and common punctuation.">
                 </div>
 
+                <!-- Reference -->
                 <div class="field">
                     <label for="reference">Reference</label>
-                    <input type="text" id="reference"
+                    <input type="text"
+                        id="reference"
+                        name="reference"
                         placeholder="Referred by (if any)"
-                        maxlength="100">
+                        minlength="2"
+                        maxlength="100"
+                        pattern="[\p{L}\p{M}][\p{L}\p{M} .'-]*"
+                        title="Enter a valid reference person's name, if applicable.">
                 </div>
 
+                <!-- Privacy Note -->
                 <div class="privacy-note full-width">
                     <span>🔒</span>
                     <p>Your information is collected for visitor
                     registration purposes only.</p>
                 </div>
 
+                <!-- Submit -->
                 <button type="submit" id="submitBtn" class="submit-btn">
                     Submit Registration <span>→</span>
                 </button>
